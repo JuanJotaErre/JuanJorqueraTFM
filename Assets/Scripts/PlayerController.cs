@@ -107,12 +107,8 @@ public class PlayerController : MonoBehaviour
 
     public void Push(GameObject collider)
     {
-        var direction = Vector3Int.FloorToInt((transform.position - collider.transform.position).normalized);
-        if(direction.magnitude < 1)
-        {
-            direction = VectorUtil.GetRandomDirection();
-        }
-        movement.PushTowards(direction);
-        state = ActionState.MOVING;
+        var moved = movement.PushAwayFrom(collider);
+        if(moved)
+            state = ActionState.MOVING;
     }
 }

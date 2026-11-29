@@ -61,11 +61,21 @@ public class Movement : MonoBehaviour
         return new Vector3Int(vector.x, vector.y, 0);
     }
 
-    internal void PushTowards(Vector3Int direction)
+    public bool PushAwayFrom(GameObject pusher)
+    {
+        var direction = Vector3Int.FloorToInt((transform.position - pusher.transform.position).normalized);
+        if(direction.magnitude < 1)
+        {
+            direction = VectorUtil.GetRandomDirection();
+        }
+        return PushTowards(direction);
+    }
+
+    private bool PushTowards(Vector3Int direction)
     {
 
         if (direction == Vector3Int.zero)
-            return;
+            return false;
 
         Vector3Int selectedDirection = direction;
 
@@ -87,7 +97,7 @@ public class Movement : MonoBehaviour
             }
             else
             {
-                return;
+                return false;
             }
         }
 
@@ -104,10 +114,11 @@ public class Movement : MonoBehaviour
         }
 
         if (destination == targetPosition)
-            return;
+            return false;
 
         targetPosition = destination;
         actualSpeed = speed * 3;
+        return true;
     }
 
     public bool MoveTo(Vector3Int destination)

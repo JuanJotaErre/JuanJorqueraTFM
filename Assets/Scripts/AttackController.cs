@@ -62,6 +62,8 @@ public class AttackController : MonoBehaviour
         {
             var entity = collision.GetComponent<HealthController>();
             if(entity) entity.Damage(strength, gameObject);
+            var enemy = collision.GetComponent<EnemyController>();
+            if(enemy) enemy.Push(parent);
         }
     }
 

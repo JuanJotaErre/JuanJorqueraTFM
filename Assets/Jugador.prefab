@@ -109,8 +109,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   state: 0
-  speed: 5
+  movement: {fileID: 0}
   tilemap: {fileID: 0}
+  lastValidPosition: {x: 0, y: 0, z: 0}
+  collider: {fileID: 0}
+  weapon: {fileID: 0}
 --- !u!50 &3453318143469845257
 Rigidbody2D:
   serializedVersion: 5
@@ -356,8 +359,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6049605792901559095, guid: 4bf9f01536bb4fe5a9a670018deeed90, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 7482667652216324306, guid: 7680033687b3fff14bc170f757497c46, type: 3}
+  m_Color: {r: 0.9716981, g: 0.9530987, b: 0.23375754, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

@@ -1,9 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal.Internal;
 
 public class EnemyController : MonoBehaviour
 {
@@ -139,6 +136,13 @@ public class EnemyController : MonoBehaviour
             actionState = ActionState.STANDING;            
         }
 
+    }
+
+    public void Push(GameObject collider)
+    {
+        var moved = movement.PushAwayFrom(collider);
+        if(moved)
+            actionState = ActionState.MOVING;
     }
 
 
