@@ -37,11 +37,10 @@ public class EnemyController : MonoBehaviour
         state = EnemyState.PATROL;
         actionState = ActionState.STANDING;
 
-        pathFinding = GetComponentInParent<AStarPathFinding>();
+        pathFinding = transform.parent.GetComponent<AStarPathFinding>();
         movement = GetComponent<Movement>();
 
         weapon = GetComponentInChildren<AttackController>();
-        
     }
 
     // Update is called once per frame
@@ -86,9 +85,7 @@ public class EnemyController : MonoBehaviour
 
     private void MoveRandom()
     {
-        var moved = movement.Move(VectorUtil.GetRandomDirection2D());
-        if (moved)
-            actionState = ActionState.MOVING;
+        movement.Move(VectorUtil.GetRandomDirection2D());
     }
 
     private void Pause()
@@ -197,11 +194,13 @@ public class EnemyController : MonoBehaviour
 
     }
 
-    public void Push(GameObject collider)
+    public void OnMove()
     {
-        var moved = movement.PushAwayFrom(collider);
-        if(moved)
-            actionState = ActionState.MOVING;
+        actionState = ActionState.MOVING;
+        if(state.Equals(EnemyState.CHASE) && path.Count > 0)
+        {
+            path.RemoveAt(0);
+        }
     }
 
 
@@ -221,7 +220,7 @@ public class EnemyController : MonoBehaviour
         if(collider.CompareTag("Player"))
         {
             collider.GetComponent<HealthController>().Damage(strength, gameObject);
-            collider.GetComponent<PlayerController>().Push(gameObject);
+            collider.GetComponent<Movement>().PushAwayFrom(gameObject);
         }
     }
 }

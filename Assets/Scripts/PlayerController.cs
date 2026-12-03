@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour
 {
@@ -12,11 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     ActionState state;
 
-    [SerializeField]
     Movement movement;
-
-    [SerializeField]
-    Tilemap tilemap;
 
     bool lastMovementAxisX = false;
     public Vector3Int lastValidPosition;
@@ -35,6 +30,7 @@ public class PlayerController : MonoBehaviour
         AttackAction = InputSystem.actions.FindAction("Attack");
         transform.position = new Vector3Int(0,0,0);
         lastValidPosition = Vector3Int.FloorToInt(transform.position);
+        movement = GetComponent<Movement>();
         weapon = GetComponentInChildren<AttackController>();
     }
 
@@ -45,11 +41,7 @@ public class PlayerController : MonoBehaviour
         {
             var moveValue = GetMoveValue();
             if (moveValue.magnitude > 0) {
-                var moved = movement.Move(moveValue);
-                if(moved)
-                {
-                    state = ActionState.MOVING;
-                }
+                movement.Move(moveValue);
             }
         } else if(state.Equals(ActionState.MOVING))
         {
@@ -102,10 +94,9 @@ public class PlayerController : MonoBehaviour
         lastValidPosition = Vector3Int.FloorToInt(transform.position);
     }
 
-    public void Push(GameObject collider)
+    public void OnMove()
     {
-        var moved = movement.PushAwayFrom(collider);
-        if(moved)
-            state = ActionState.MOVING;
+        state = ActionState.MOVING;
     }
+
 }

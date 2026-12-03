@@ -19,6 +19,9 @@ public class Movement : MonoBehaviour
 
     [SerializeField]
     UnityEvent stop;
+
+    [SerializeField]
+    UnityEvent move;
     Vector2Int facing;
 
 
@@ -30,20 +33,20 @@ public class Movement : MonoBehaviour
 
 
 
-    public bool Move(Vector2Int movement)
+    public void Move(Vector2Int movement)
     {
         facing = movement;
         
         var nextPosition = Vector3Int.FloorToInt(transform.position + BuildVector(movement));
-        var free = CheckPositionIsFree(nextPosition);
-        if(free)
+        
+        if(IsFree(nextPosition))
         {
             targetPosition = nextPosition;
+            move.Invoke();
         }
-        return free;
     }  
 
-    private bool CheckPositionIsFree(Vector3Int nextPosition)
+    private bool IsFree(Vector3Int nextPosition)
     {
         return !tilemap.HasTile(nextPosition);
     }
@@ -65,71 +68,71 @@ public class Movement : MonoBehaviour
         return new Vector3Int(vector.x, vector.y, 0);
     }
 
-    public bool PushAwayFrom(GameObject pusher)
+    public void PushAwayFrom(GameObject pusher)
     {
         var direction = Vector3Int.FloorToInt((transform.position - pusher.transform.position).normalized);
         if(direction.magnitude < 1)
         {
             direction = VectorUtil.GetRandomDirection();
         }
-        return PushTowards(direction);
+        PushTowards(direction);
     }
 
-    private bool PushTowards(Vector3Int direction)
+    private void PushTowards(Vector3Int direction)
     {
 
         if (direction == Vector3Int.zero)
-            return false;
+            return;
 
-        Vector3Int selectedDirection = direction;
+        var selectedDirection = direction;
 
-        if (!CheckPositionIsFree(targetPosition + direction))
+        var current = Vector3Int.RoundToInt(transform.position);
+
+        if (!IsFree(current + direction))
         {
-            Vector3Int perpendicular1 =
-                new Vector3Int(-direction.y, direction.x, 0);
+            var perpendicular1 = new Vector3Int(-direction.y, direction.x, 0);
 
-            Vector3Int perpendicular2 =
-                new Vector3Int(direction.y, -direction.x, 0);
+            var perpendicular2 = new Vector3Int(direction.y, -direction.x, 0);
 
-            if (CheckPositionIsFree(targetPosition + perpendicular1))
+            if (IsFree(current + perpendicular1))
             {
                 selectedDirection = perpendicular1;
             }
-            else if (CheckPositionIsFree(targetPosition + perpendicular2))
+            else if (IsFree(current + perpendicular2))
             {
                 selectedDirection = perpendicular2;
             }
             else
             {
-                return false;
+                return;
             }
         }
 
         facing = (Vector2Int)(-selectedDirection);
 
-        Vector3Int destination = targetPosition;
+        Vector3Int destination = current;
 
         for (int i = 0; i < pushForce; i++)
         {
             Vector3Int next = destination + selectedDirection;
 
-            if (!CheckPositionIsFree(next))
+            if (!IsFree(next))
                 break;
 
             destination = next;
         }
 
         if (destination == targetPosition)
-            return false;
+            return;
 
         targetPosition = destination;
         actualSpeed = speed * 3;
-        return true;
+        move.Invoke();
     }
 
     public bool MoveTo(Vector3Int destination)
     {
-        if (!CheckPositionIsFree(destination))
+        if (!IsFree(destination))
             return false;
 
         targetPosition = destination;

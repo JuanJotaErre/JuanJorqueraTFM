@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class AttackController : MonoBehaviour
@@ -14,13 +13,13 @@ public class AttackController : MonoBehaviour
 
     float lastAttack = 0;
     float lastCooldown = 0;
-    GameObject parent;
+    GameObject parents;
 
     GameObject sprite;
 
     void Start()
     {
-        parent = GetComponentInParent<RectTransform>().gameObject;
+        parents =  transform.parent.gameObject;
         sprite = GetComponentInChildren<SpriteRenderer>().gameObject;
         sprite.SetActive(false);
     }
@@ -58,12 +57,12 @@ public class AttackController : MonoBehaviour
 
     private void Collide(Collider2D collision)
     {
-        if(sprite.activeSelf && collision.gameObject != parent)
+        if(sprite.activeSelf && collision.gameObject != parents)
         {
-            var entity = collision.GetComponent<HealthController>();
-            if(entity) entity.Damage(strength, gameObject);
-            var enemy = collision.GetComponent<EnemyController>();
-            if(enemy) enemy.Push(parent);
+            var health = collision.GetComponent<HealthController>();
+            if(health) health.Damage(strength, gameObject);
+            var movement = collision.GetComponent<Movement>();
+            if(movement) movement.PushAwayFrom(parents.gameObject);
         }
     }
 
