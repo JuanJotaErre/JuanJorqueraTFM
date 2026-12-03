@@ -132,6 +132,10 @@ PrefabInstance:
       value: Enemigo (4)
       objectReference: {fileID: 0}
     - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: speed
       value: 4
       objectReference: {fileID: 0}
@@ -52686,6 +52690,10 @@ PrefabInstance:
       value: Enemigo (3)
       objectReference: {fileID: 0}
     - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: speed
       value: 4
       objectReference: {fileID: 0}
@@ -53095,6 +53103,10 @@ PrefabInstance:
     - target: {fileID: 1018412366756838185, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: m_Name
       value: Enemigo (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: type
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: speed
@@ -53551,6 +53563,10 @@ PrefabInstance:
       value: Enemigo (2)
       objectReference: {fileID: 0}
     - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: speed
       value: 4
       objectReference: {fileID: 0}
@@ -53626,6 +53642,10 @@ PrefabInstance:
     - target: {fileID: 1018412366756838185, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: m_Name
       value: Enemigo
+      objectReference: {fileID: 0}
+    - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: type
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1293709614429393209, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: speed

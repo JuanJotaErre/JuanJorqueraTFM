@@ -7,6 +7,8 @@ public class EnemyController : MonoBehaviour
 
 
     [SerializeField]
+    EnemyType type = EnemyType.RANDOM;
+    [SerializeField]
     EnemyState state;
     [SerializeField]
     ActionState actionState;
@@ -66,7 +68,8 @@ public class EnemyController : MonoBehaviour
 
     private void Patrol()
     {
-        CheckTarget();
+        if(type.Equals(EnemyType.CHASER))
+            CheckTarget();
         if(!state.Equals(EnemyState.PATROL))
             return;
 
