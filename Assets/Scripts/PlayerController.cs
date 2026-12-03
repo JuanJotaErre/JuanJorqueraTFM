@@ -19,8 +19,6 @@ public class PlayerController : MonoBehaviour
     Tilemap tilemap;
 
     bool lastMovementAxisX = false;
-    Vector2Int facing;
-
     public Vector3Int lastValidPosition;
 
     public Collider2D collider;
@@ -47,7 +45,6 @@ public class PlayerController : MonoBehaviour
         {
             var moveValue = GetMoveValue();
             if (moveValue.magnitude > 0) {
-                facing = moveValue;
                 var moved = movement.Move(moveValue);
                 if(moved)
                 {
@@ -65,7 +62,7 @@ public class PlayerController : MonoBehaviour
     {
         if(AttackAction.IsPressed())
         {
-            weapon.Attack(facing);
+            weapon.Attack(movement.Facing());
         }
     }
 

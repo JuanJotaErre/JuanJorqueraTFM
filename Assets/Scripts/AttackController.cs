@@ -20,7 +20,7 @@ public class AttackController : MonoBehaviour
 
     void Start()
     {
-        parent = GetComponentInParent<PlayerController>().gameObject;
+        parent = GetComponentInParent<RectTransform>().gameObject;
         sprite = GetComponentInChildren<SpriteRenderer>().gameObject;
         sprite.SetActive(false);
     }

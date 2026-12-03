@@ -1,4 +1,5 @@
 using System;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Tilemaps;
@@ -18,6 +19,8 @@ public class Movement : MonoBehaviour
 
     [SerializeField]
     UnityEvent stop;
+    Vector2Int facing;
+
 
 
     void Start()
@@ -29,7 +32,8 @@ public class Movement : MonoBehaviour
 
     public bool Move(Vector2Int movement)
     {
-
+        facing = movement;
+        
         var nextPosition = Vector3Int.FloorToInt(transform.position + BuildVector(movement));
         var free = CheckPositionIsFree(nextPosition);
         if(free)
@@ -101,6 +105,8 @@ public class Movement : MonoBehaviour
             }
         }
 
+        facing = (Vector2Int)(-selectedDirection);
+
         Vector3Int destination = targetPosition;
 
         for (int i = 0; i < pushForce; i++)
@@ -128,5 +134,24 @@ public class Movement : MonoBehaviour
 
         targetPosition = destination;
         return true;
+    }
+
+    public void LookTowards(Vector3 position)
+    {
+        var direction = position - transform.position;
+        var x = direction.x;
+        var y = direction.y;
+        if(math.abs(x) >= math.abs(y))
+        {
+            facing = new Vector2Int((int)Math.Floor(x/Math.Abs(x)), 0);
+        } else
+        {
+            facing = new Vector2Int(0, (int)Math.Floor(y/Math.Abs(y)));
+        }
+    }
+
+    public Vector2Int Facing()
+    {
+        return facing;
     }
 }

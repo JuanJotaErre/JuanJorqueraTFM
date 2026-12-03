@@ -86,7 +86,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 7680033687b3fff14bc170f757497c46, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 0.2531279, b: 0.13679248, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -94,7 +94,7 @@ SpriteRenderer:
   m_Size: {x: 2.56, y: 2.56}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!114 &1293709614429393209
@@ -128,7 +128,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a8778d6896fc9aa881099ac83c14c15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthController
-  health: 3
+  maxHealth: 10
+  currentHealth: 0
 --- !u!114 &5795398929861451640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217,7 +218,7 @@ GameObject:
   - component: {fileID: 7103277450681605408}
   m_Layer: 0
   m_Name: GameObject
-  m_TagString: Untagged
+  m_TagString: Sprite
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -286,7 +287,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 7680033687b3fff14bc170f757497c46, type: 3}
+  m_Sprite: {fileID: -8599940909053559759, guid: 307dbd4d234f6eca19556fab20dfbd30, type: 3}
   m_Color: {r: 1, g: 0.25490198, b: 0.13725491, a: 1}
   m_FlipX: 0
   m_FlipY: 0
