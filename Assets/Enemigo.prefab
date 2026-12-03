@@ -109,6 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e4a29442d3de72b0a42120305bf65fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  type: 0
   state: 0
   actionState: 0
   strength: 1
@@ -130,6 +131,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthController
   maxHealth: 10
   currentHealth: 0
+  drops:
+  - key: {fileID: 2213128901970319024, guid: 0a63d54d0ff7182a4949875d4de2e53e, type: 3}
+    value: 0.4
 --- !u!114 &5795398929861451640
 MonoBehaviour:
   m_ObjectHideFlags: 0

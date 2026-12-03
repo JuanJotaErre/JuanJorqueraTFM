@@ -1,5 +1,9 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class HealthController : MonoBehaviour
 {
@@ -8,6 +12,9 @@ public class HealthController : MonoBehaviour
     public int maxHealth = 10;
     
     public int currentHealth;
+    
+    [SerializeField]
+    Dictionary<GameObject, float> drops;
 
     bool invincible = false;
 
@@ -17,6 +24,7 @@ public class HealthController : MonoBehaviour
     float flashingSeconds = 0.2f;
 
     GameObject sprite;
+
 
     void Start()
     {
@@ -66,7 +74,23 @@ public class HealthController : MonoBehaviour
             {
                 SceneManager.LoadScene("MainScene");
             }
+            Drop();
             Destroy(gameObject);
+        }
+    }
+
+    private void Drop()
+    {
+        foreach(var entry in drops)
+        {
+            var r = Random.Range(0f, 1f);
+            print(entry.Value);
+            print(r);
+            if(entry.Value >= r)
+            {
+                print("drop");
+                Instantiate(entry.Key, sprite.transform.position, Quaternion.identity, transform.root);
+            }
         }
     }
 

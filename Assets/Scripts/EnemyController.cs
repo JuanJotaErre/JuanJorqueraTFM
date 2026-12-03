@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using UnityEngine;
 
@@ -158,7 +159,7 @@ public class EnemyController : MonoBehaviour
 
     private void CalculatePath()
     {
-        if(lastPathCalculated != target.lastValidPosition)
+        if(lastPathCalculated != target.lastValidPosition || path.Count == 0)
         {
             path = pathFinding.GeneratePath(Vector3Int.FloorToInt(transform.position), Vector3Int.FloorToInt(target.lastValidPosition));
             lastPathCalculated = target.lastValidPosition;
