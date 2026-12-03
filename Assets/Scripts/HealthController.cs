@@ -9,21 +9,49 @@ public class HealthController : MonoBehaviour
     
     public int currentHealth;
 
-    float lastDamage = 0;
+    bool invincible = false;
+
+    float lastDamage = -1;
+    float lastFlashing = -1;
     float invicibilitySeconds = 1f;
+    float flashingSeconds = 0.2f;
+
+    GameObject sprite;
 
     void Start()
     {
         currentHealth = maxHealth;
+        sprite = GetSprite();
+    }
+
+    private GameObject GetSprite()
+    {
+        foreach (Transform child in transform)
+        {
+            if(child.CompareTag("Sprite"))
+                return child.gameObject;
+        }
+        return null;
+    }
+
+    void Update()
+    {
+        if(invincible)
+        {
+            invincible = CheckInvincible();
+            Flash();
+        }
     }
 
 
     public void Damage(int strength, GameObject collider)
     {
-        if(Time.time - lastDamage > invicibilitySeconds)
+        if(!invincible)
         {
             currentHealth -= strength;
+            invincible = true;
             lastDamage = Time.time;
+            lastFlashing = Time.time;
 
             CheckHealth();
             
@@ -36,7 +64,7 @@ public class HealthController : MonoBehaviour
         {
             if(gameObject.CompareTag("Player"))
             {
-                SceneManager.LoadScene("SampleScene");
+                SceneManager.LoadScene("MainScene");
             }
             Destroy(gameObject);
         }
@@ -44,6 +72,25 @@ public class HealthController : MonoBehaviour
 
     internal void Heal(int healStrength)
     {
-        currentHealth += healStrength;
+        if(currentHealth != maxHealth)
+            currentHealth += healStrength;
+    }
+
+    private void Flash()
+    {
+        if (Time.time - lastFlashing < flashingSeconds)
+        {
+            sprite.SetActive(!sprite.activeSelf);
+            lastFlashing = Time.time;
+        }
+        if(!invincible)
+        {
+            sprite.SetActive(true);
+        }
+    }
+
+    private bool CheckInvincible()
+    {
+        return Time.time - lastDamage <= invicibilitySeconds;
     }
 }
