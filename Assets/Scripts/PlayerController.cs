@@ -18,7 +18,7 @@ public class PlayerController : MonoBehaviour
 
     public Collider2D collider;
 
-    public AttackController weapon;
+    Inventory inventory;
 
     
 
@@ -28,10 +28,10 @@ public class PlayerController : MonoBehaviour
         state = ActionState.STANDING;
         moveAction = InputSystem.actions.FindAction("Move");
         AttackAction = InputSystem.actions.FindAction("Attack");
-        transform.position = new Vector3Int(0,0,0);
+        transform.position = Vector3Int.FloorToInt(transform.position);
         lastValidPosition = Vector3Int.FloorToInt(transform.position);
         movement = GetComponent<Movement>();
-        weapon = GetComponentInChildren<AttackController>();
+        inventory = GetComponentInChildren<Inventory>();
     }
 
     // Update is called once per frame
@@ -54,7 +54,7 @@ public class PlayerController : MonoBehaviour
     {
         if(AttackAction.WasPressedThisFrame())
         {
-            weapon.Attack(movement.Facing());
+            inventory.GetBow().Attack(movement.Facing());
         }
     }
 

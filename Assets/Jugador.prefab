@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6343290791334241765}
   - component: {fileID: 619434700196790528}
   - component: {fileID: 9092845662562433252}
+  - component: {fileID: 2742634660905370961}
   - component: {fileID: 3453318143469845257}
   - component: {fileID: 1102810215328180004}
   m_Layer: 0
@@ -54,7 +55,6 @@ MonoBehaviour:
   state: 0
   lastValidPosition: {x: 0, y: 0, z: 0}
   collider: {fileID: 0}
-  weapon: {fileID: 0}
 --- !u!114 &619434700196790528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84,7 +84,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   speed: 5
   pushForce: 2
-  tilemap: {fileID: 0}
   stop:
     m_PersistentCalls:
       m_Calls:
@@ -115,6 +114,24 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  push:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2742634660905370961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4674209642674625408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e0f78016596f463aa07250c75b5e7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  keys: 0
+  sword: {fileID: 0}
+  bow: {fileID: 0}
 --- !u!50 &3453318143469845257
 Rigidbody2D:
   serializedVersion: 5
@@ -186,7 +203,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.89405394, y: 0.89405394}
+  m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!1 &8224797659458428552
 GameObject:
