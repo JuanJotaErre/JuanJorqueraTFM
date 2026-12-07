@@ -52,7 +52,7 @@ public class PlayerController : MonoBehaviour
 
     private void CheckAttack()
     {
-        if(AttackAction.IsPressed())
+        if(AttackAction.WasPressedThisFrame())
         {
             weapon.Attack(movement.Facing());
         }

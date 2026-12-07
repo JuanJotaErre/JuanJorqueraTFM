@@ -1,48 +1,25 @@
+using System;
 using UnityEngine;
 
-public class AttackController : MonoBehaviour
+public abstract class AttackController : MonoBehaviour
 {
+    
     [SerializeField]
-    int strength = 2;
+    protected int strength = 2;
+    
+    protected GameObject parent;
 
-    [SerializeField]
-    float attackTime = .4f;
+    protected GameObject sprite;
 
-    [SerializeField]
-    float cooldown = .3f;
+    public abstract void Attack(Vector2Int direction);
 
-    float lastAttack = 0;
-    float lastCooldown = 0;
-    GameObject parents;
+    protected abstract void Collide(Collider2D collision);
 
-    GameObject sprite;
-
-    void Start()
+    protected virtual void Start()
     {
-        parents =  transform.parent.gameObject;
+        parent =  transform.parent.gameObject;
         sprite = GetComponentInChildren<SpriteRenderer>().gameObject;
         sprite.SetActive(false);
-    }
-
-    void Update()
-    {
-        if(sprite.activeSelf && Time.time - lastAttack > attackTime)
-        {
-            sprite.SetActive(false);
-            lastCooldown = Time.time;
-        }
-    }
-
-
-    public void Attack(Vector2Int direction)
-    {
-        if(!sprite.activeSelf && Time.time - lastCooldown > cooldown) {
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
-            transform.rotation = Quaternion.Euler(0f, 0f, angle);
-            sprite.SetActive(true);
-            lastAttack = Time.time;
-        }
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -55,16 +32,16 @@ public class AttackController : MonoBehaviour
         Collide(collision);
     }
 
-    private void Collide(Collider2D collision)
+    protected float GetAngle(Vector2Int direction)
     {
-        if(sprite.activeSelf && collision.gameObject != parents)
+        if(Math.Abs(direction.x) >=  Math.Abs(direction.y))
         {
-            var health = collision.GetComponent<HealthController>();
-            if(health) health.Damage(strength, gameObject);
-            var movement = collision.GetComponent<Movement>();
-            if(movement) movement.PushAwayFrom(parents.gameObject);
+            direction.y = 0;
+        } else
+        {
+            direction.x = 0;
         }
+        return Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
     }
-
 
 }

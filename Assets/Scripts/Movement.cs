@@ -14,21 +14,23 @@ public class Movement : MonoBehaviour
     int pushForce = 2;
     Vector3Int targetPosition;
 
-    [SerializeField]
-    Tilemap tilemap;
 
     [SerializeField]
     UnityEvent stop;
 
     [SerializeField]
     UnityEvent move;
+    public UnityEvent push;
     Vector2Int facing;
 
+    static Tilemap tilemap;
 
 
     void Start()
     {
         actualSpeed = speed;
+        if (!tilemap)
+            tilemap = GameObject.FindGameObjectWithTag("Environment").GetComponent<Tilemap>();
     }
 
 
@@ -70,15 +72,32 @@ public class Movement : MonoBehaviour
 
     public void PushAwayFrom(GameObject pusher)
     {
-        var direction = Vector3Int.FloorToInt((transform.position - pusher.transform.position).normalized);
-        if(direction.magnitude < 1)
+        var direction = transform.position - pusher.transform.position;
+        if(direction.sqrMagnitude < 0.1f)
         {
             direction = VectorUtil.GetRandomDirection();
         }
         PushTowards(direction);
     }
 
-    private void PushTowards(Vector3Int direction)
+    public void PushTowards(Vector2 direction)
+    {
+
+        Vector3Int finalDirection;
+        if (Mathf.Abs(direction.x) >= Mathf.Abs(direction.y))
+        {
+            finalDirection = new Vector3Int((int)Mathf.Sign(direction.x), 0, 0);
+        }
+        else
+        {
+            finalDirection = new Vector3Int(0, (int)Mathf.Sign(direction.y), 0);
+        }
+
+        Push(finalDirection);
+
+    }
+
+    private void Push(Vector3Int direction)
     {
 
         if (direction == Vector3Int.zero)
@@ -127,7 +146,7 @@ public class Movement : MonoBehaviour
 
         targetPosition = destination;
         actualSpeed = speed * 3;
-        move.Invoke();
+        push.Invoke();
     }
 
     public bool MoveTo(Vector3Int destination)

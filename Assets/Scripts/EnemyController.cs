@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using UnityEngine;
 
@@ -27,7 +26,7 @@ public class EnemyController : MonoBehaviour
     
     AStarPathFinding pathFinding;
 
-    List<Node> path;
+    List<Node> path = new List<Node>();
     Vector3Int lastPathCalculated;
 
     Movement movement;
@@ -40,8 +39,9 @@ public class EnemyController : MonoBehaviour
         state = EnemyState.PATROL;
         actionState = ActionState.STANDING;
 
-        pathFinding = transform.parent.GetComponent<AStarPathFinding>();
+        pathFinding = AStarPathFinding.instance;
         movement = GetComponent<Movement>();
+        movement.push.AddListener(OnPush);
 
         weapon = GetComponentInChildren<AttackController>();
     }
@@ -152,7 +152,7 @@ public class EnemyController : MonoBehaviour
             actionState = ActionState.MOVING;
         } else
         {
-            path.RemoveAll(n => true);
+            path.Clear();
         }
         
     }
@@ -205,6 +205,11 @@ public class EnemyController : MonoBehaviour
         {
             path.RemoveAt(0);
         }
+    }
+    public void OnPush()
+    {
+        actionState = ActionState.MOVING;
+        path.Clear();
     }
 
 
