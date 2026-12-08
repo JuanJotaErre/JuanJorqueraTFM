@@ -81,15 +81,15 @@ public class HealthController : MonoBehaviour
 
     private void Drop()
     {
+        var r = Random.Range(0f, 1f);
+        var current = 0f;
         foreach(var entry in drops)
         {
-            var r = Random.Range(0f, 1f);
-            print(entry.Value);
-            print(r);
-            if(entry.Value >= r)
+            current += entry.Value;
+            if(current >= r)
             {
-                print("drop");
                 Instantiate(entry.Key, sprite.transform.position, Quaternion.identity, transform.root);
+                break;
             }
         }
     }

@@ -129,11 +129,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a8778d6896fc9aa881099ac83c14c15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthController
-  maxHealth: 3
+  maxHealth: 1
   currentHealth: 0
   drops:
   - key: {fileID: 2213128901970319024, guid: 0a63d54d0ff7182a4949875d4de2e53e, type: 3}
     value: 0.4
+  - key: {fileID: 2215658044249319011, guid: f02a8178147bdcf2da66536493c7b0b0, type: 3}
+    value: 0.3
 --- !u!114 &5795398929861451640
 MonoBehaviour:
   m_ObjectHideFlags: 0

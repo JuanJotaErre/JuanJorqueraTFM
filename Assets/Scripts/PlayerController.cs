@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
 
     InputAction moveAction;
     InputAction AttackAction;
+    InputAction SecondaryAction;
     
     [SerializeField]
     ActionState state;
@@ -28,6 +29,7 @@ public class PlayerController : MonoBehaviour
         state = ActionState.STANDING;
         moveAction = InputSystem.actions.FindAction("Move");
         AttackAction = InputSystem.actions.FindAction("Attack");
+        SecondaryAction = InputSystem.actions.FindAction("Secondary");
         transform.position = Vector3Int.FloorToInt(transform.position);
         lastValidPosition = Vector3Int.FloorToInt(transform.position);
         movement = GetComponent<Movement>();
@@ -54,7 +56,11 @@ public class PlayerController : MonoBehaviour
     {
         if(AttackAction.WasPressedThisFrame())
         {
-            inventory.GetBow().Attack(movement.Facing());
+            inventory.AttackSword(movement.Facing());
+        }
+        if(SecondaryAction.WasPressedThisFrame())
+        {
+            inventory.AttackBow(movement.Facing());
         }
     }
 

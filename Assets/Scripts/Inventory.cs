@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,8 @@ public class Inventory : MonoBehaviour
 {
 
     [SerializeField] private int keys;
+
+    [SerializeField] private int arrows;
 
     [SerializeField] private Sword sword;
 
@@ -31,6 +34,19 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
+    public void AddArrows(int n)
+    {
+        arrows += n;
+    }
+
+    public bool UseArrow()
+    {
+        if (arrows <= 0)
+            return false;
+        arrows -= 1;
+        return true;
+    }
+
     public int GetKeys()
     {
         return keys;
@@ -38,22 +54,32 @@ public class Inventory : MonoBehaviour
 
     public void ChangeSword(Sword sword)
     {
+        if(this.sword)
+            Destroy(this.sword.gameObject);
         this.sword = sword;
+        sword.transform.SetParent(transform);
+        sword.transform.localPosition = new Vector3(0.5f,0.5f,0);
     }
 
-    public Sword GetSword()
+    public void AttackSword(Vector2Int direction)
     {
-        return sword;
+        if(sword)
+            sword.Attack(direction);
     }
 
     public void ChangeBow(Bow bow)
     {
+        if(this.bow)
+            Destroy(this.bow.gameObject);
         this.bow = bow;
+        bow.transform.SetParent(transform);
+        bow.transform.localPosition = new Vector3(0.5f,0.5f,0);
     }
 
-    public Bow GetBow()
+    public void AttackBow(Vector2Int direction)
     {
-        return bow;
+        if(bow && UseArrow())
+            bow.Attack(direction);
     }
 
 }

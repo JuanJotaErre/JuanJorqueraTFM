@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Sprite
   - Environment
+  - Sword
   layers:
   - Default
   - TransparentFX
