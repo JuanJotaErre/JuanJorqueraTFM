@@ -14,12 +14,19 @@ public class Bow : AttackController
     [SerializeField]
     Arrow arrow;
 
+    bool enemyBow;
+
     protected override void Start()
     {
         base.Start();
+
+        enemyBow = parent != null && parent.GetComponentInParent<EnemyController>() != null;
+        arrow = Instantiate(arrow,transform);
+        arrow.gameObject.SetActive(false);
         arrow.speed = speed;
         arrow.strength = strength;
         arrow.parent = parent;
+        arrow.firedByEnemy = enemyBow;
         arrow.environment = GameObject.FindGameObjectWithTag("Environment").GetComponent<Tilemap>();
     }
 
@@ -28,7 +35,8 @@ public class Bow : AttackController
         if(Time.time - lastCooldown > cooldown) {
             var angle = GetAngle(direction);
             transform.rotation = Quaternion.Euler(0f, 0f, angle);
-            Instantiate(arrow, sprite.transform.position, transform.rotation);
+            var shot = Instantiate(arrow, sprite.transform.position, transform.rotation);
+            shot.gameObject.SetActive(true);
             lastCooldown = Time.time;
             sprite.SetActive(true);
             Invoke(nameof(HideSprite), cooldown);

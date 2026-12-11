@@ -82,7 +82,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dfef38c32e0abe72b2878aeac3bc8c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
-  speed: 5
+  speed: 7
   pushForce: 2
   stop:
     m_PersistentCalls:
@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   keys: 0
+  arrows: 0
   sword: {fileID: 0}
   bow: {fileID: 0}
 --- !u!50 &3453318143469845257

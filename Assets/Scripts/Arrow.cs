@@ -12,6 +12,8 @@ public class Arrow : MonoBehaviour
     public GameObject parent;
 
     public Tilemap environment;
+ 
+    public bool firedByEnemy;
 
     void Start()
     {
@@ -27,6 +29,11 @@ public class Arrow : MonoBehaviour
     {
         if(parent != null && collision.transform.IsChildOf(parent.transform))
             return;
+
+
+        if (firedByEnemy && collision.GetComponentInParent<EnemyController>() != null)
+            return;
+
         var health = collision.GetComponent<HealthController>();
         if(health) health.Damage(strength, gameObject);
         var movement = collision.GetComponent<Movement>();

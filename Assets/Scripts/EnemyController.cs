@@ -1,77 +1,75 @@
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
-public class EnemyController : MonoBehaviour
+public abstract class EnemyController : MonoBehaviour
 {
+    [SerializeField]
+    protected EnemyState state;
+    [SerializeField]
+    protected ActionState actionState;
+    [SerializeField]
+    protected int strength = 1;
+    [SerializeField]
+    protected float sightDistance = 5f;
+    [SerializeField]
+    protected float minPause = .5f;
+    [SerializeField]
+    protected float maxPause = 1.5f;
 
-
-    [SerializeField]
-    EnemyType type = EnemyType.RANDOM;
-    [SerializeField]
-    EnemyState state;
-    [SerializeField]
-    ActionState actionState;
-    [SerializeField]
-    int strength = 1;
-    [SerializeField]
-    float sightDistance = 5f;
-    [SerializeField]
-    float minPause = .5f;
-    [SerializeField]
-    float maxPause = 1.5f;
     float pause;
-    [SerializeField]
-    PlayerController target;
-    
-    AStarPathFinding pathFinding;
 
-    List<Node> path = new List<Node>();
-    Vector3Int lastPathCalculated;
+    protected PlayerController target;
+    protected Movement movement;
 
-    Movement movement;
-
-    AttackController weapon;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
         state = EnemyState.PATROL;
         actionState = ActionState.STANDING;
 
-        pathFinding = AStarPathFinding.instance;
-        movement = GetComponent<Movement>();
-        movement.push.AddListener(OnPush);
+        target = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
 
-        weapon = GetComponentInChildren<AttackController>();
+        movement = GetComponent<Movement>();
+        movement.move.AddListener(OnMove);
+        movement.stop.AddListener(OnStop);
+        movement.push.AddListener(OnPush);
     }
 
-    // Update is called once per frame
-    void Update()
+    protected virtual void Update()
     {
-
-        switch(state)
+        switch (state)
         {
-            case EnemyState.PATROL: 
+            case EnemyState.PATROL:
                 Patrol();
                 break;
             case EnemyState.CHASE:
-                CheckTargetDistanceAndChase();
+                Chase();
                 break;
             case EnemyState.ATTACK:
                 Attack();
                 break;
         }
 
-        if(actionState.Equals(ActionState.MOVING))
+        if (actionState == ActionState.MOVING)
             movement.MoveToTarget();
+    }
+
+
+    protected abstract void LookForTarget();
+
+
+    protected virtual void Chase()
+    {
+        state = EnemyState.PATROL;
+    }
+
+    protected virtual void Attack()
+    {
+        state = EnemyState.PATROL;
     }
 
     private void Patrol()
     {
-        if(type.Equals(EnemyType.CHASER))
-            CheckTarget();
-        if(!state.Equals(EnemyState.PATROL))
+        LookForTarget();
+        if (state != EnemyState.PATROL)
             return;
 
         switch (actionState)
@@ -81,8 +79,6 @@ public class EnemyController : MonoBehaviour
                 break;
             case ActionState.PAUSE:
                 Pause();
-                break;
-            case ActionState.MOVING:
                 break;
         }
     }
@@ -94,139 +90,54 @@ public class EnemyController : MonoBehaviour
 
     private void Pause()
     {
-        pause = pause - Time.deltaTime;
+        pause -= Time.deltaTime;
         if (pause <= 0)
             actionState = ActionState.STANDING;
     }
 
-    private void CheckTarget()
+    protected void StartPause()
     {
-        if (SeesTarget())
-        {
-            CalculatePath();
-
-            if(path.Count < sightDistance*2)
-            {
-                state = EnemyState.CHASE;
-                actionState = ActionState.STANDING;
-            }
-        }
+        actionState = ActionState.PAUSE;
+        pause = Random.Range(minPause, maxPause);
     }
 
-
-    private void CheckTargetDistanceAndChase()
+    protected bool SeesTarget()
     {
-        if(target == null)
-            return;
-
-        if (SeesTarget())
-        {
-            Chase();
-        }
-        else
-        {
-            state = EnemyState.PATROL;
-        }
+        return target != null
+            && Vector3.Distance(target.lastValidPosition, transform.position) <= sightDistance;
     }
 
-    private void Chase()
-    {
-        if(!actionState.Equals(ActionState.STANDING))
-            return;
-        
-        
-        CalculatePath();
-        
-        if(path == null || path.Count <= 0)
-            return;
-
-        if(path.Count == 2 && weapon != null)
-        {
-            state = EnemyState.ATTACK;
-            return;
-        }
-        
-        var moved = movement.MoveTo(path.First().GetPosition());
-        if(moved) {
-            path.RemoveAt(0);
-            actionState = ActionState.MOVING;
-        } else
-        {
-            path.Clear();
-        }
-        
-    }
-
-    private void CalculatePath()
-    {
-        if(lastPathCalculated != target.lastValidPosition || path.Count == 0)
-        {
-            path = pathFinding.GeneratePath(Vector3Int.FloorToInt(transform.position), Vector3Int.FloorToInt(target.lastValidPosition));
-            lastPathCalculated = target.lastValidPosition;
-        }
-    }
-
-
-    private void Attack()
-    {
-        state = EnemyState.PATROL;
-        if(weapon == null)
-            return;
-        
-        movement.LookTowards(target.transform.position);
-        weapon.Attack(movement.Facing());
-
-    }
-
-
-    private bool SeesTarget()
-    {
-        return Vector3.Distance(target.lastValidPosition, transform.position) <= sightDistance;
-    }
-
-
-    public void OnStop()
+    public virtual void OnStop()
     {
         if (state == EnemyState.PATROL)
-        {
-            actionState = ActionState.PAUSE;
-            pause = UnityEngine.Random.Range(minPause, maxPause);
-        } else
-        {
-            actionState = ActionState.STANDING;            
-        }
-
+            StartPause();
+        else
+            actionState = ActionState.STANDING;
     }
 
-    public void OnMove()
+    public virtual void OnMove()
     {
         actionState = ActionState.MOVING;
-        if(state.Equals(EnemyState.CHASE) && path.Count > 0)
-        {
-            path.RemoveAt(0);
-        }
     }
-    public void OnPush()
+
+    public virtual void OnPush()
     {
         actionState = ActionState.MOVING;
-        path.Clear();
     }
 
-
-
-    void OnTriggerEnter2D(Collider2D collider)
+    protected virtual void OnTriggerEnter2D(Collider2D collider)
     {
         Collide(collider);
     }
 
-    void OnTriggerStay2D(Collider2D collider)
+    protected virtual void OnTriggerStay2D(Collider2D collider)
     {
         Collide(collider);
     }
 
-    void Collide(Collider2D collider)
+    private void Collide(Collider2D collider)
     {
-        if(collider.CompareTag("Player"))
+        if (collider.CompareTag("Player"))
         {
             collider.GetComponent<HealthController>().Damage(strength, gameObject);
             collider.GetComponent<Movement>().PushAwayFrom(gameObject);

@@ -68,7 +68,7 @@ public class AStarPathFinding : MonoBehaviour
             }
         }
         Debug.Log("Path not found");
-        return null;
+        return new List<Node>();
     }
 
     private Node FindNode(Vector3Int position, List<Node> openNodes, List<Node> closedNodes)
