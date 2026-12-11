@@ -17,7 +17,7 @@ public class LockedDoor : MonoBehaviour
     {
         print("toque");
         var inventory = collision.GetComponent<Inventory>();
-        var used = inventory.UseKey();
+        var used = inventory ? inventory.UseKey() : false;
         if(used)
         {
             print(transform.position);

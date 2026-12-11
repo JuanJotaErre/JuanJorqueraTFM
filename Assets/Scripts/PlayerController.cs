@@ -105,4 +105,9 @@ public class PlayerController : MonoBehaviour
         state = ActionState.MOVING;
     }
 
+    public ActionState GetState()
+    {
+        return state;
+    }
+
 }

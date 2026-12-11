@@ -18,7 +18,8 @@ public class Inventory : MonoBehaviour
 
     void Start()
     {
-        
+        ChangeSword(GetComponentInChildren<Sword>());
+        ChangeBow(GetComponentInChildren<Bow>());
     }
 
     public void AddKey()

@@ -15,11 +15,10 @@ public class Movement : MonoBehaviour
     Vector3Int targetPosition;
 
 
-    [SerializeField]
-    UnityEvent stop;
 
-    [SerializeField]
-    UnityEvent move;
+    public UnityEvent stop;
+
+    public UnityEvent move;
     public UnityEvent push;
     Vector2Int facing;
 

@@ -88,7 +88,7 @@ public class HealthController : MonoBehaviour
             current += entry.Value;
             if(current >= r)
             {
-                Instantiate(entry.Key, sprite.transform.position, Quaternion.identity, transform.root);
+                Instantiate(entry.Key, sprite.transform.position, Quaternion.identity, null);
                 break;
             }
         }
