@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80c4860118322cf1fbcffe2d020a18bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bow
-  strength: 1
+  strength: 2
   speed: 10
   cooldown: 0.3
   arrow: {fileID: 1268210055808329651, guid: e6b2e0229e82cef9885687b07b70f7ec, type: 3}
@@ -79,7 +79,7 @@ Transform:
   m_GameObject: {fileID: 5885847437189046961}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.691, y: 0, z: 0}
+  m_LocalPosition: {x: 0.6875, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -132,9 +132,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -728035610534921769, guid: bf17cecd59f87e20a9134602e2c66f03, type: 3}
+  m_Sprite: {fileID: 5778955931453312516, guid: c2322de06974c765b99782f3f39d1913, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

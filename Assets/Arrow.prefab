@@ -82,9 +82,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4677358502569162466, guid: 35efccb893e0df1d49fd0f3dc19fd0e3, type: 3}
+  m_Sprite: {fileID: -5820521549530214325, guid: 76cae5963fb09a01b8155b3c19893729, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -112,6 +112,9 @@ MonoBehaviour:
   lifetime: 5
   parent: {fileID: 0}
   environment: {fileID: 0}
+  flyOver:
+  - {fileID: 11400000, guid: 82bc30151cf285be2b3d289790d3d245, type: 2}
+  firedByEnemy: 0
 --- !u!61 &4651619005849000289
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -150,7 +153,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.16, y: 0.07}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 0.9375, y: 0.375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
