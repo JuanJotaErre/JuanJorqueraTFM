@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
@@ -12,6 +13,8 @@ public class HealthController : MonoBehaviour
     public int maxHealth = 10;
     
     public int currentHealth;
+
+    public UnityEvent<int> healthChange = new UnityEvent<int>();
     
     [SerializeField]
     Dictionary<GameObject, float> drops;
@@ -62,6 +65,8 @@ public class HealthController : MonoBehaviour
             lastFlashing = Time.time;
 
             CheckHealth();
+
+            healthChange.Invoke(currentHealth);
             
         }
     }
