@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Boulder_0
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -7490549210145418512, guid: b71bec37ebc387ba5881cb71efb3dac4, type: 3}
+  m_Sprite: {fileID: -7759014541472929931, guid: f2aacc1c315f977e48c98cabe99910e9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

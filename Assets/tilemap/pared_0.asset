@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: pared_0
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 8901374488737789482, guid: 71c2fca60c4d82af6a15cb39a0599d85, type: 3}
+  m_Sprite: {fileID: -5356574185940491189, guid: 0d8419f1ba987a5749333b149ac6ae99, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

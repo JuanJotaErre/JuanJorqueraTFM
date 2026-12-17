@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: puerta_cerrada_0
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -3629434605932242638, guid: de60596d2005b14b7a8039fcb1bd60e5, type: 3}
+  m_Sprite: {fileID: -6466857897289388305, guid: 9a006c9c2f22a60faa53ab4340528859, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

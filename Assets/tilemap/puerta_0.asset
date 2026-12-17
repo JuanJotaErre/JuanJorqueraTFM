@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: puerta_0
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -6855218837941648915, guid: 295a56b4ae6f757f78cb3168a4816f21, type: 3}
+  m_Sprite: {fileID: -6678658914346280122, guid: ad942f60049a23d378e490a86eafec61, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
