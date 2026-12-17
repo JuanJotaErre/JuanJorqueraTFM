@@ -50,14 +50,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8130364716321903259, guid: 6841a4052952237909a68ab4c53e089a, type: 3}
       propertyPath: m_Name
-      value: Enemigo Variant Variant
+      value: EnemySword
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1011084441211347231, guid: 6841a4052952237909a68ab4c53e089a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3993981678752507891}
+      addedObject: {fileID: 6676028406440840321}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6841a4052952237909a68ab4c53e089a, type: 3}
 --- !u!4 &327625470482737643 stripped
@@ -65,7 +65,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1011084441211347231, guid: 6841a4052952237909a68ab4c53e089a, type: 3}
   m_PrefabInstance: {fileID: 757697995942512884}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &5475632574632086675
+--- !u!1001 &2321086136692516833
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -73,6 +73,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 327625470482737643}
     m_Modifications:
+    - target: {fileID: -1295602293075361783, guid: 50d6803be2aa80dc6a4abef86934ce03, type: 3}
+      propertyPath: strength
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4604229088001413658, guid: 50d6803be2aa80dc6a4abef86934ce03, type: 3}
       propertyPath: m_Name
       value: Sword
@@ -162,8 +166,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 50d6803be2aa80dc6a4abef86934ce03, type: 3}
---- !u!224 &3993981678752507891 stripped
+--- !u!224 &6676028406440840321 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8975713630154058592, guid: 50d6803be2aa80dc6a4abef86934ce03, type: 3}
-  m_PrefabInstance: {fileID: 5475632574632086675}
+  m_PrefabInstance: {fileID: 2321086136692516833}
   m_PrefabAsset: {fileID: 0}

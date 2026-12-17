@@ -68,6 +68,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthController
   maxHealth: 1
   currentHealth: 0
+  healthChange:
+    m_PersistentCalls:
+      m_Calls: []
   drops:
   - key: {fileID: 2213128901970319024, guid: 0a63d54d0ff7182a4949875d4de2e53e, type: 3}
     value: 0.4
@@ -245,10 +248,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8599940909053559759, guid: 307dbd4d234f6eca19556fab20dfbd30, type: 3}
-  m_Color: {r: 1, g: 0.9990684, b: 0, a: 1}
+  m_Sprite: {fileID: -8633223712129010707, guid: cb9fe4f38ca7405a0b0bea736c548a20, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

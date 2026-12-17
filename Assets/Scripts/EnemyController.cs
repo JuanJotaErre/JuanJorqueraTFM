@@ -75,7 +75,7 @@ public abstract class EnemyController : MonoBehaviour
         switch (actionState)
         {
             case ActionState.STANDING:
-                MoveRandom();
+                PatrolMove();
                 break;
             case ActionState.PAUSE:
                 Pause();
@@ -83,7 +83,7 @@ public abstract class EnemyController : MonoBehaviour
         }
     }
 
-    private void MoveRandom()
+    protected virtual void PatrolMove()
     {
         movement.Move(VectorUtil.GetRandomDirection2D());
     }

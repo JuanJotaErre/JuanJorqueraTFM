@@ -16,13 +16,29 @@ PrefabInstance:
       propertyPath: sightDistance
       value: 12
       objectReference: {fileID: 0}
+    - target: {fileID: 6236816724995378558, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: maxHealth
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7103277450681605408, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1129191170641516712, guid: 49ca17c2b33d1ac988eeddbdc05cf8ef, type: 3}
+    - target: {fileID: 7103277450681605408, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7103277450681605408, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7103277450681605408, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: m_Color.g
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7103277450681605408, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: m_Color.r
-      value: 0.12152922
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8142205717328742573, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: m_LocalPosition.x
@@ -122,6 +138,10 @@ PrefabInstance:
     - target: {fileID: 5167083652678799962, guid: b6a9eae06ca312672be8bd4f9096c8e4, type: 3}
       propertyPath: speed
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5167083652678799962, guid: b6a9eae06ca312672be8bd4f9096c8e4, type: 3}
+      propertyPath: strength
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8975713630154058592, guid: b6a9eae06ca312672be8bd4f9096c8e4, type: 3}
       propertyPath: m_Pivot.x
