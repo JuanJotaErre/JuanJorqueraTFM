@@ -162,6 +162,10 @@ public class Movement : MonoBehaviour
         var direction = position - transform.position;
         var x = direction.x;
         var y = direction.y;
+
+        if (x == 0 && y == 0)
+            return;
+            
         if(math.abs(x) >= math.abs(y))
         {
             facing = new Vector2Int((int)Math.Floor(x/Math.Abs(x)), 0);

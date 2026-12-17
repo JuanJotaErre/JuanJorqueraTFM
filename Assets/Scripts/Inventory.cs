@@ -55,6 +55,8 @@ public class Inventory : MonoBehaviour
 
     public void ChangeSword(Sword sword)
     {
+        if(!sword)
+            return;
         if(this.sword)
             Destroy(this.sword.gameObject);
         this.sword = sword;
@@ -70,6 +72,8 @@ public class Inventory : MonoBehaviour
 
     public void ChangeBow(Bow bow)
     {
+        if(!bow)
+            return;
         if(this.bow)
             Destroy(this.bow.gameObject);
         this.bow = bow;

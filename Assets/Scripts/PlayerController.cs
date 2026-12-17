@@ -34,6 +34,9 @@ public class PlayerController : MonoBehaviour
         lastValidPosition = Vector3Int.FloorToInt(transform.position);
         movement = GetComponent<Movement>();
         inventory = GetComponentInChildren<Inventory>();
+        movement.move.AddListener(OnMove);
+        movement.stop.AddListener(OnStop);
+        movement.push.AddListener(OnMove);
     }
 
     // Update is called once per frame
@@ -110,4 +113,9 @@ public class PlayerController : MonoBehaviour
         return state;
     }
 
+    internal void Teleport(Vector3Int destination)
+    {
+        transform.position = destination;
+        lastValidPosition = destination;
+    }
 }

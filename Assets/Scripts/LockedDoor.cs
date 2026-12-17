@@ -15,14 +15,10 @@ public class LockedDoor : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        print("toque");
         var inventory = collision.GetComponent<Inventory>();
         var used = inventory ? inventory.UseKey() : false;
         if(used)
         {
-            print(transform.position);
-            print(transform.up);
-
             tilemap.SetTile(Vector3Int.FloorToInt(transform.position), null);
             tilemap.SetTile(Vector3Int.FloorToInt(transform.position + transform.up), null);
         }
