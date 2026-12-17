@@ -77,10 +77,12 @@ public class HealthController : MonoBehaviour
         {
             if(gameObject.CompareTag("Player"))
             {
-                SceneManager.LoadScene("MainScene");
+                gameObject.GetComponent<PlayerController>().TeleportToStartPosition();
+                currentHealth = 3;
+            } else {
+                Drop();
+                Destroy(gameObject);
             }
-            Drop();
-            Destroy(gameObject);
         }
     }
 

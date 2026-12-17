@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
 
     Inventory inventory;
 
-    
+    private Vector3 startPosition;
 
 
     void Start()
@@ -31,6 +31,7 @@ public class PlayerController : MonoBehaviour
         AttackAction = InputSystem.actions.FindAction("Attack");
         SecondaryAction = InputSystem.actions.FindAction("Secondary");
         transform.position = Vector3Int.FloorToInt(transform.position);
+        startPosition = transform.position;
         lastValidPosition = Vector3Int.FloorToInt(transform.position);
         movement = GetComponent<Movement>();
         inventory = GetComponentInChildren<Inventory>();
@@ -111,6 +112,12 @@ public class PlayerController : MonoBehaviour
     public ActionState GetState()
     {
         return state;
+    }
+
+
+    internal void TeleportToStartPosition()
+    {
+        Teleport(Vector3Int.FloorToInt(startPosition));
     }
 
     internal void Teleport(Vector3Int destination)
