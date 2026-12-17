@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Tilemaps;
@@ -12,6 +13,8 @@ public class Arrow : MonoBehaviour
     public GameObject parent;
 
     public Tilemap environment;
+
+    public List<TileBase> flyOver;
  
     public bool firedByEnemy;
 
@@ -25,7 +28,7 @@ public class Arrow : MonoBehaviour
         transform.Translate(Vector3.right * speed * Time.deltaTime);
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerStay2D(Collider2D collision)
     {
         if(parent != null && collision.transform.IsChildOf(parent.transform))
             return;
@@ -40,8 +43,23 @@ public class Arrow : MonoBehaviour
         if(movement) movement.PushTowards(transform.right);
 
 
-        if (health || movement || collision.gameObject.CompareTag("Environment")) 
+        if (health || movement) 
+        {
             Destroy(gameObject);
+            return;
+        }
+
+        if(collision.gameObject.CompareTag("Environment"))
+        {
+            print("environment");
+            var cell = environment.WorldToCell(transform.position);
+            var tile = environment.GetTile(cell);
+
+            if(tile && !flyOver.Contains(tile))
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 
 }
