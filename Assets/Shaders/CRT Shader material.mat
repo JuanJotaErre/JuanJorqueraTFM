@@ -37,7 +37,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Bloom: 2.51
+    - _Bloom: 1.41
     - _Blur_h_offset: 0.341
     - _Blur_v_offset: 0.189
     - _CenterWeight: 0.39
