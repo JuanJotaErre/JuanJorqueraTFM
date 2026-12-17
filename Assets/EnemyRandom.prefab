@@ -179,6 +179,7 @@ GameObject:
   m_Component:
   - component: {fileID: 757188186192654971}
   - component: {fileID: 7103277450681605408}
+  - component: {fileID: 2996242936783954671}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Sprite
@@ -261,3 +262,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2996242936783954671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2363340285775733171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c7cbffd71440032fb8b377e34644947, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomAnimation
+  minTime: 0.5
+  variability: 0.5
+  sprites:
+  - {fileID: -8633223712129010707, guid: cb9fe4f38ca7405a0b0bea736c548a20, type: 3}
+  - {fileID: -5072796153560847825, guid: 63fd36a488e373cce8a385e8638de9ec, type: 3}
