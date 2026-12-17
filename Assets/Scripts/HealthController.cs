@@ -55,7 +55,7 @@ public class HealthController : MonoBehaviour
     }
 
 
-    public void Damage(int strength, GameObject collider)
+    public void Damage(int strength)
     {
         if(!invincible)
         {
@@ -105,6 +105,7 @@ public class HealthController : MonoBehaviour
     {
         if(currentHealth != maxHealth)
             currentHealth += healStrength;
+            healthChange.Invoke(currentHealth);
     }
 
     private void Flash()

@@ -38,7 +38,7 @@ public class Arrow : MonoBehaviour
             return;
 
         var health = collision.GetComponent<HealthController>();
-        if(health) health.Damage(strength, gameObject);
+        if(health) health.Damage(strength);
         var movement = collision.GetComponent<Movement>();
         if(movement) movement.PushTowards(transform.right);
 

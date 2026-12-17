@@ -44,7 +44,7 @@ public class Sword : AttackController
         if(sprite.activeSelf && collision.gameObject != parent)
         {
             var health = collision.GetComponent<HealthController>();
-            if(health) health.Damage(strength, gameObject);
+            if(health) health.Damage(strength);
             var movement = collision.GetComponent<Movement>();
             if(movement) movement.PushAwayFrom(parent.gameObject);
         }

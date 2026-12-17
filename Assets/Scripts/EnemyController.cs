@@ -139,7 +139,7 @@ public abstract class EnemyController : MonoBehaviour
     {
         if (collider.CompareTag("Player"))
         {
-            collider.GetComponent<HealthController>().Damage(strength, gameObject);
+            collider.GetComponent<HealthController>().Damage(strength);
             collider.GetComponent<Movement>().PushAwayFrom(gameObject);
         }
     }
