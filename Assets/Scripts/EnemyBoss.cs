@@ -5,37 +5,25 @@ public class EnemyBoss : EnemyController
 {
 
 
-    [SerializeField]
-    Vector2 roomMin;
-    [SerializeField]
-    Vector2 roomMax;   
+    [SerializeField] Vector2 roomMin;
+    [SerializeField] Vector2 roomMax;   
 
-    [Header("Seguimiento")]
-    [SerializeField]
-    float minTrackDelay = 3f;
-    [SerializeField]
-    float maxTrackDelay = 6f;
-    [SerializeField]
-    float alignTolerance = 1f;      
-    [SerializeField]
-    float alignTimeout = 4f;        
+    
+    [SerializeField] float minChaseDelay = 3f;
+    [SerializeField] float maxChaseDelay = 6f;
+    [SerializeField] float alignTolerance = 1f;      
+    [SerializeField] float alignTimeout = 4f;        
 
-    [Header("Ataque")]
-    [SerializeField]
-    float meleeRange = 4f; 
-    float swordWindup = .5f;   
-    [SerializeField]
-    int burstCount = 3;
-    [SerializeField]
-    float burstInterval = .7f;    
-    [SerializeField]
-    float recoveryTime = 1f; 
+    
+    
+    [SerializeField] float meleeRange = 4f; 
+    [SerializeField] float preattackTime = .5f;   
+    [SerializeField] int projectileCount = 3;
+    [SerializeField] float projectileTime = .7f;    
+    [SerializeField] float recoveryTime = 1f; 
 
-    [Header("Cambio de lado")] 
-    [SerializeField]
-    float behindMargin = 0f;         
-    [SerializeField]
-    float switchTimeout = 6f;
+    
+    [SerializeField] float behindMargin = 0f;
 
 
     const float Epsilon = .01f;
@@ -44,14 +32,24 @@ public class EnemyBoss : EnemyController
     float homeX;
     float otherX;
     float switchTargetX;
-    float switchDeadline;
     bool switching;
     float nextTrackTime;
     float alignDeadline;
     bool attacking;
 
-    AttackController sword;
-    AttackController bow;
+    Sword sword;
+    Bow bow;
+    SpriteRenderer sr;
+    bool currentFlip = false;
+    BoxCollider2D[] colliders;
+    BoxCollider2D swordCollider;
+
+    [SerializeField] Sprite chargingSprite;
+    [SerializeField] Sprite attackingSprite;
+    [SerializeField] Sprite shootingSprite;
+    Sprite regularSprite;
+
+    float attackDuration;
 
 
     float MinX => roomMin.x + 2;
@@ -70,10 +68,47 @@ public class EnemyBoss : EnemyController
 
         sword = GetComponentInChildren<Sword>();
         bow = GetComponentInChildren<Bow>();
-        ScheduleNextTrack();
+        sr = GetComponentInChildren<SpriteRenderer>();
+        regularSprite = sr.sprite;
+        attackDuration = sword.attackTime;
+
+        colliders = GetComponents<BoxCollider2D>();
+        swordCollider = sword.GetComponent<BoxCollider2D>();
+        NextChase();
     }
 
+    protected override void Update()
+    {
+        base.Update();
+        LookAtTarget();
+    }
 
+    private void LookAtTarget()
+    {
+        if(target == null)
+            return;
+
+        var diffX = target.lastValidPosition.x - transform.position.x;
+
+        Flip(diffX > 0);
+    }
+
+    private void Flip(bool flip)
+    {
+        if (currentFlip == flip)
+            return;
+
+        currentFlip = flip;
+
+        sr.flipX = flip;
+        sword.GetSprite().flipY = !flip;
+
+        foreach(var collider in colliders)
+        {
+            collider.offset = new Vector2(-collider.offset.x, collider.offset.y);
+        }
+        swordCollider.offset = new Vector2(swordCollider.offset.x, -swordCollider.offset.y);
+    }
 
     protected override void PatrolMove()
     {
@@ -87,7 +122,7 @@ public class EnemyBoss : EnemyController
         if (target == null || actionState == ActionState.MOVING)
             return;
 
-        if (IsTargetBehind())
+        if (IsTargetBehind() && transform.position.y > MinY)
         {
             StartSideSwitch();
             return;
@@ -151,7 +186,7 @@ public class EnemyBoss : EnemyController
             if (IsTargetClose())
                 yield return SwordAttack();
             else
-                yield return RangedBurst();
+                yield return BowAttack();
         }
 
         yield return new WaitForSeconds(recoveryTime);
@@ -159,33 +194,42 @@ public class EnemyBoss : EnemyController
         attacking = false;
         state = EnemyState.PATROL;
         StartPause();
-        ScheduleNextTrack();
+        NextChase();
     }
 
     IEnumerator SwordAttack()
     {
-        movement.LookTowards(target.transform.position);
-        yield return new WaitForSeconds(swordWindup);
+        sr.sprite = chargingSprite;
+        yield return new WaitForSeconds(preattackTime);
 
-        if (target == null || sword == null)
-            yield break;
-
-        movement.LookTowards(target.transform.position);
-        sword.Attack(movement.Facing());
+        if (target != null && sword != null) {
+            sr.sprite = attackingSprite;
+            sword.Attack(VectorToTarget());
+            yield return new WaitForSeconds(attackDuration);
+        }
+        sr.sprite = regularSprite;
     }
 
-    IEnumerator RangedBurst()
+    IEnumerator BowAttack()
     {
-        for (int i = 0; i < burstCount; i++)
+        sr.sprite = shootingSprite;
+        yield return new WaitForSeconds(preattackTime);
+        for (int i = 0; i < projectileCount; i++)
         {
             if (target == null || bow == null)
-                yield break;
+                break;
 
-            movement.LookTowards(target.transform.position);
-            bow.Attack(movement.Facing());
-            yield return new WaitForSeconds(burstInterval);
+            bow.Attack(VectorToTarget());
+            yield return new WaitForSeconds(projectileTime);
         }
-    }    
+        sr.sprite = regularSprite;
+        yield break;
+    }   
+
+    Vector2Int VectorToTarget()
+    {
+        return target.lastValidPosition.x > transform.position.x ? Vector2Int.right : Vector2Int.left;
+    } 
     
     bool IsTargetBehind()
     {
@@ -196,7 +240,6 @@ public class EnemyBoss : EnemyController
     {
         switching = true;
         switchTargetX = Side > 0 ? otherX : homeX;
-        switchDeadline = Time.time + switchTimeout;
         state = EnemyState.CHASE;
         actionState = ActionState.STANDING;
     }    
@@ -208,7 +251,7 @@ public class EnemyBoss : EnemyController
 
         var dx = switchTargetX - transform.position.x;
 
-        if (Mathf.Abs(dx) <= .5f || Time.time > switchDeadline || !TryMove(dx > 0 ? Vector2Int.right : Vector2Int.left))
+        if (Mathf.Abs(dx) <= .5f || !TryMove(dx > 0 ? Vector2Int.right : Vector2Int.left))
         {
             switching = false;
             state = EnemyState.PATROL;
@@ -223,9 +266,9 @@ public class EnemyBoss : EnemyController
         return Mathf.Abs(target.lastValidPosition.x - transform.position.x) <= meleeRange;
     }
 
-    void ScheduleNextTrack()
+    void NextChase()
     {
-        var delay = Random.Range(minTrackDelay, maxTrackDelay);
+        var delay = Random.Range(minChaseDelay, maxChaseDelay);
 
         if (target != null && IsTargetClose())
             delay *= .5f;
