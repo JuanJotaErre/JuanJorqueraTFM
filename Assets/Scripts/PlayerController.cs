@@ -17,8 +17,6 @@ public class PlayerController : MonoBehaviour
     bool lastMovementAxisX = false;
     public Vector3Int lastValidPosition;
 
-    public Collider2D collider;
-
     Inventory inventory;
 
     private Vector3 startPosition;

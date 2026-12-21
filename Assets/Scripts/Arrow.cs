@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.Tilemaps;
 
 public class Arrow : MonoBehaviour
@@ -51,7 +50,6 @@ public class Arrow : MonoBehaviour
 
         if(collision.gameObject.CompareTag("Environment"))
         {
-            print("environment");
             var cell = environment.WorldToCell(transform.position);
             var tile = environment.GetTile(cell);
 

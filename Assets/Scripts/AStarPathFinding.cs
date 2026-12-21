@@ -67,7 +67,6 @@ public class AStarPathFinding : MonoBehaviour
                 }
             }
         }
-        Debug.Log("Path not found");
         return new List<Node>();
     }
 
