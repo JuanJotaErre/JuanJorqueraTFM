@@ -1,9 +1,6 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 public class HealthController : MonoBehaviour
@@ -23,16 +20,19 @@ public class HealthController : MonoBehaviour
 
     float lastDamage = -1;
     float lastFlashing = -1;
-    float invicibilitySeconds = 1f;
+    [SerializeField] float invicibilitySeconds = 1f;
     float flashingSeconds = 0.2f;
 
     GameObject sprite;
+
+    HUD hud;
 
 
     void Start()
     {
         currentHealth = maxHealth;
         sprite = GetSprite();
+        hud = GameObject.FindGameObjectWithTag("HUD").GetComponent<HUD>();
     }
 
     private GameObject GetSprite()
@@ -79,6 +79,11 @@ public class HealthController : MonoBehaviour
             {
                 gameObject.GetComponent<PlayerController>().TeleportToStartPosition();
                 currentHealth = 3;
+            } else if(gameObject.CompareTag("Boss")) {
+                Drop();
+                hud.RollCredits();
+                Destroy(gameObject);
+
             } else {
                 Drop();
                 Destroy(gameObject);
