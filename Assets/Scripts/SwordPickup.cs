@@ -11,7 +11,8 @@ public class SwordPickup : MonoBehaviour
         if (inventory)
         {
             var s = Instantiate(sword);
-            inventory.ChangeSword(s);
+            var icon = GetComponent<SpriteRenderer>();
+            inventory.ChangeSword(s, icon.sprite);
             Destroy(gameObject);
         }
     }

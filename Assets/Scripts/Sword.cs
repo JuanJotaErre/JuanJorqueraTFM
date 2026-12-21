@@ -3,8 +3,7 @@ using UnityEngine;
 public class Sword : AttackController
 {
 
-    [SerializeField]
-    float attackTime = .4f;
+    public float attackTime = .4f;
 
     [SerializeField]
     float cooldown = .3f;
@@ -20,9 +19,9 @@ public class Sword : AttackController
 
     void Update()
     {
-        if(sprite.activeSelf && Time.time - lastAttack > attackTime)
+        if(sprite.gameObject.activeSelf && Time.time - lastAttack > attackTime)
         {
-            sprite.SetActive(false);
+            sprite.gameObject.SetActive(false);
             lastCooldown = Time.time;
         }
     }
@@ -30,18 +29,18 @@ public class Sword : AttackController
 
     public override void Attack(Vector2Int direction)
     {
-        if(!sprite.activeSelf && Time.time - lastCooldown > cooldown) {
+        if(!sprite.gameObject.activeSelf && Time.time - lastCooldown > cooldown) {
             float angle = GetAngle(direction);
 
             transform.rotation = Quaternion.Euler(0f, 0f, angle);
-            sprite.SetActive(true);
+            sprite.gameObject.SetActive(true);
             lastAttack = Time.time;
         }
     }
 
     protected override void Collide(Collider2D collision)
     {
-        if(sprite.activeSelf && collision.gameObject != parent)
+        if(sprite.gameObject.activeSelf && collision.gameObject != parent)
         {
             var health = collision.GetComponent<HealthController>();
             if(health) health.Damage(strength);

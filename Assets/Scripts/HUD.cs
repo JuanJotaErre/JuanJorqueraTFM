@@ -1,43 +1,86 @@
-
-using System;
+using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
-using UnityEngine.AdaptivePerformance.Provider;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class HUD : MonoBehaviour
 {
-
     [SerializeField] HealthController player;
+    [SerializeField] Image heartPrefab;         
+    [SerializeField] Transform heartsContainer; 
 
-    [SerializeField] GameObject healthPrefab;
+    [SerializeField] Image swordIcon;
+    [SerializeField] Image bowIcon;
 
-    [SerializeField] float healthSpacing = 100;
+    [SerializeField] TMP_Text arrows;
+    [SerializeField] TMP_Text keys;
 
-    [SerializeField] bool shaderActive = true;
+
+
+    [SerializeField] bool shaderActive = false;
     [SerializeField] ScriptableRendererData rendererData;
     [SerializeField] PixelPerfectCamera shaderCamera;
 
-    List<GameObject> hearts = new List<GameObject>();
+
+    [SerializeField] GameObject credits;
     
     InputAction ShaderAction;
+    InputAction CloseAction;
 
     ScriptableRendererFeature shader;
 
+    readonly List<Image> hearts = new();
 
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        FillHealthBar();
-        ShaderAction = InputSystem.actions.FindAction("ToggleShader");
-        GetShader();
+        for (int i = 0; i < player.maxHealth; i++)
+        {
+            var h = Instantiate(heartPrefab, heartsContainer);
+            hearts.Add(h);
+        }
+        OnHealthChange(player.maxHealth);
         player.healthChange.AddListener(OnHealthChange);
+        ShaderAction = InputSystem.actions.FindAction("ToggleShader");
+        CloseAction = InputSystem.actions.FindAction("Close");
+        GetShader();
+        credits.SetActive(false);
+    }    
+    
+    void Update()
+    {
+
+        if(ShaderAction.WasPressedThisFrame())
+        {
+            ToggleShaders();
+        } else if(CloseAction.WasPressedThisFrame())
+        {
+            print("Closing");
+            Application.Quit();
+        }
+
+
     }
 
+    void OnHealthChange(int health)
+    {
+        for (int i = 0; i < hearts.Count; i++)
+            hearts[i].color = i < health ? Color.white : Color.black;
+    }
+
+    public void SetSword(Sprite sprite) => SetIcon(swordIcon, sprite);
+    public void SetBow(Sprite sprite)   => SetIcon(bowIcon, sprite);
+    public void SetArrows(int n)        => arrows.text = n.ToString();
+    public void SetKeys(int n)          => keys.text = n.ToString();
+
+    static void SetIcon(Image img, Sprite s)
+    {
+        img.enabled = s != null; 
+        img.sprite = s;
+    }
+    
     private void GetShader()
     {
         foreach(var f in rendererData.rendererFeatures)
@@ -52,52 +95,20 @@ public class HUD : MonoBehaviour
         shaderCamera.enabled = shaderActive;
     }
 
-    private void FillHealthBar()
-    {
-        var health = player.maxHealth;
-        for(int i = 0; i < health; i++)
-        {
-            var position2 = new Vector3(i*healthSpacing, 0, 0);
-            var obj2 = Instantiate(healthPrefab, transform);
-            obj2.transform.localPosition = position2;
-            obj2.GetComponent<Image>().color = Color.black;
-            
-            var position = new Vector3(i*healthSpacing, 0, 1);
-            var obj = Instantiate(healthPrefab, transform);
-            obj.transform.localPosition = position;
-            hearts.Add(obj);
-        }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-        if(ShaderAction.WasPressedThisFrame())
-        {
-            ToggleShaders();
-        }
-
-    }
-
-    void OnHealthChange(int health)
-    {
-        for(int i = 0; i < hearts.Count; i++)
-        {
-            var heart = hearts[i];
-            if (i < health)
-            {
-                heart.SetActive(true);
-            } else
-            {
-                heart.SetActive(false);
-            }
-        }
-    }
-
     private void ToggleShaders()
     {
         shader.SetActive(!shader.isActive);
         shaderCamera.enabled = shader.isActive;
+    }
+
+    internal void RollCredits()
+    {
+        StartCoroutine(EnableCredits());
+    }
+
+    IEnumerator EnableCredits()
+    {
+        yield return new WaitForSeconds(2);
+        credits.SetActive(true);
     }
 }

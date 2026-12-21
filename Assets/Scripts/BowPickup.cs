@@ -11,7 +11,8 @@ public class BowPickup : MonoBehaviour
         if (inventory)
         {
             var b = Instantiate(bow);
-            inventory.ChangeBow(b);
+            var icon = GetComponent<SpriteRenderer>();
+            inventory.ChangeBow(b, icon.sprite);
             inventory.AddArrows(10);
             Destroy(gameObject);
         }

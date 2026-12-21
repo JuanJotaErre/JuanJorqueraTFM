@@ -38,14 +38,14 @@ public class Bow : AttackController
             var shot = Instantiate(arrow, sprite.transform.position, transform.rotation);
             shot.gameObject.SetActive(true);
             lastCooldown = Time.time;
-            sprite.SetActive(true);
+            sprite.gameObject.SetActive(true);
             Invoke(nameof(HideSprite), cooldown);
         }
     }
 
     void HideSprite()
     {
-        sprite.SetActive(false);
+        sprite.gameObject.SetActive(false);
     }
 
     protected override void Collide(Collider2D collision)

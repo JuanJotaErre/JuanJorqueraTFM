@@ -9,7 +9,7 @@ public abstract class AttackController : MonoBehaviour
     
     protected GameObject parent;
 
-    protected GameObject sprite;
+    protected SpriteRenderer sprite;
 
     public abstract void Attack(Vector2Int direction);
 
@@ -18,8 +18,8 @@ public abstract class AttackController : MonoBehaviour
     protected virtual void Start()
     {
         parent =  transform.parent.gameObject;
-        sprite = GetComponentInChildren<SpriteRenderer>().gameObject;
-        sprite.SetActive(false);
+        sprite = GetComponentInChildren<SpriteRenderer>();
+        sprite.gameObject.SetActive(false);
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -42,6 +42,11 @@ public abstract class AttackController : MonoBehaviour
             direction.x = 0;
         }
         return Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+    }
+
+    public SpriteRenderer GetSprite()
+    {
+        return sprite;
     }
 
 }
