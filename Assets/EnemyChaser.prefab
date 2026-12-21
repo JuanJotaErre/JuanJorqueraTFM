@@ -20,6 +20,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5795398929861451640, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
+      propertyPath: speed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6236816724995378558, guid: 69819e9afeec0b04fb0dfa9da71c9926, type: 3}
       propertyPath: maxHealth
       value: 3
@@ -109,6 +113,6 @@ MonoBehaviour:
   state: 0
   actionState: 0
   strength: 1
-  sightDistance: 5
+  sightDistance: 6
   minPause: 0.5
   maxPause: 1.5

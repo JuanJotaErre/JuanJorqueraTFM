@@ -7,6 +7,9 @@ TagManager:
   - Sprite
   - Environment
   - Sword
+  - HUD
+  - Boss
+  - Credits
   layers:
   - Default
   - TransparentFX
