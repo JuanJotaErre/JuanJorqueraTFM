@@ -50,7 +50,7 @@
                     "name": "Interact",
                     "type": "Button",
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "Hold",
                     "initialStateCheck": false,
@@ -70,7 +70,7 @@
                     "name": "Jump",
                     "type": "Button",
                     "id": "f1ba0d36-48eb-4cd5-b651-1c94a6531f70",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false,
@@ -198,6 +198,28 @@
                 },
                 {
                     "name": "",
+                    "id": "c70c8f50-70bc-4fc1-ad25-ea0557ebbcfb",
+                    "path": "<Gamepad>/dpad",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "92502ad2-807b-4665-a107-b31f3d68cc5f",
+                    "path": "<HID::2DC8-6012>/hat",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "c1f7a91b-d0fd-4a62-997e-7fb9b69bf235",
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
@@ -297,6 +319,17 @@
                 },
                 {
                     "name": "",
+                    "id": "59750272-bf93-4e2b-aca2-b5a578707c38",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "2cceedee-208c-4641-acb2-bab11ad782a9",
                     "path": "<Gamepad>/buttonEast",
                     "interactions": "",
@@ -324,6 +357,17 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
+                    "action": "Secondary",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "326156bf-8579-4d84-a6a9-987b6150180a",
+                    "path": "<HID::2DC8-6012>/button2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
                     "action": "Secondary",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -512,7 +556,7 @@
                     "name": "Cancel",
                     "type": "Button",
                     "id": "15cef263-9014-4fd5-94d9-4e4a6234a6ef",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false,
@@ -592,6 +636,16 @@
                     "name": "ToggleShader",
                     "type": "Button",
                     "id": "8bc84619-1d14-40db-8217-5649010c54dc",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Close",
+                    "type": "Button",
+                    "id": "777f6f1c-3432-46ff-bdbb-7dc361d9deb3",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -1037,6 +1091,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "ToggleShader",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8cfc72ba-978e-432e-a425-733e8d7b046a",
+                    "path": "<HID::2DC8-6012>/button11",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ToggleShader",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "bdda8e2a-b1a8-499c-a544-f5316f001cff",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Close",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
